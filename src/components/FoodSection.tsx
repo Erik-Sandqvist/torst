@@ -4,10 +4,14 @@ import { motion, useReducedMotion } from "framer-motion"
 import type { FoodItem } from "@/sanity/client"
 
 const CATEGORY_LABELS: Record<string, string> = {
-  snack: "Smårätter & Snacks",
-  starter: "Förrätter",
-  main: "Huvudrätter",
-  dessert: "Dessert",
+  snack: "Snacks & Smårätter",
+  starter: "Street – Mellanrätter",
+  main: "Törst Foccacias",
+  dessert: "Sött & Gött",
+}
+
+const CATEGORY_SUBTITLES: Record<string, string> = {
+  main: "Foccaciabröd direkt från Wienerkonditoriet.",
 }
 
 const CATEGORY_ORDER = ["snack", "starter", "main", "dessert"]
@@ -29,7 +33,17 @@ function FoodRow({ item, index }: { item: FoodItem; index: number }) {
           <p className="text-white/60 text-sm leading-relaxed">{item.description}</p>
         )}
         {item.allergens && item.allergens.length > 0 && (
-          <p className="text-white/30 text-xs mt-1.5">Allergener: {item.allergens.join(", ")}</p>
+          <div className="flex gap-1.5 mt-1.5 flex-wrap">
+            {item.allergens.map((tag) => (
+              <span key={tag} className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${
+                tag === "VEG"
+                  ? "text-emerald-400/80 border-emerald-400/25 bg-emerald-400/5"
+                  : tag === "GF"
+                  ? "text-amber-300/70 border-amber-300/25 bg-amber-300/5"
+                  : "text-white/30 border-white/10"
+              }`}>{tag}</span>
+            ))}
+          </div>
         )}
       </div>
       <span className="shrink-0 font-semibold text-warm-light tabular-nums">{item.price} kr</span>
@@ -74,11 +88,21 @@ export default function FoodSection({ foods }: { foods: FoodItem[] }) {
           ))}
         </div>
 
+        {CATEGORY_SUBTITLES[active] && (
+          <p className="text-center text-white/40 text-sm italic mb-4 -mt-4">
+            {CATEGORY_SUBTITLES[active]}
+          </p>
+        )}
+
         <div className="bg-warm-dark/[0.08] rounded-2xl border border-warm/10 p-6">
           {filtered.map((item, i) => (
             <FoodRow key={item._id} item={item} index={i} />
           ))}
         </div>
+
+        <p className="text-center text-white/25 text-xs mt-5">
+          Fråga oss om allergener. Anpassas till specialskost vid önskemål.
+        </p>
       </div>
     </section>
   )

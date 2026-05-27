@@ -20,7 +20,7 @@ export default function OpeningHours() {
   const todayIndex = getTodayIndex()
 
   return (
-    <section id="oppettider" className="py-24 px-6 bg-warm-dark/[0.06]">
+    <section id="oppettider" className="py-24 px-6 bg-forest/[0.30]">
       <div className="max-w-lg mx-auto">
         <AnimatedSection>
           <div className="text-center mb-12">

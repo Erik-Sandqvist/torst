@@ -23,7 +23,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "bg-[#0e0c09]/92 backdrop-blur-md shadow-lg shadow-black/40 border-b border-warm/10" : "bg-transparent"
+        scrolled ? "bg-forest/90 backdrop-blur-md shadow-lg shadow-black/50 border-b border-warm/15" : "bg-transparent"
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -52,7 +52,7 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="md:hidden bg-[#0e0c09]/96 backdrop-blur-md border-t border-warm/15">
+        <div className="md:hidden bg-forest/95 backdrop-blur-md border-t border-warm/15">
           <nav className="flex flex-col px-6 py-4 gap-4">
             {NAV_LINKS.map(({ href, label }) => (
               <a key={href} href={href} onClick={() => setMenuOpen(false)} className="text-white/80 hover:text-white transition-colors duration-200 py-1 cursor-pointer">

@@ -9,7 +9,7 @@ export default function Gallery({ images }: Props) {
   if (images.length === 0) return null
 
   return (
-    <section className="py-24 px-6 bg-warm-dark/[0.06]">
+    <section className="py-24 px-6 bg-forest/[0.20]">
       <div className="max-w-6xl mx-auto">
         <AnimatedSection className="text-center mb-14">
           <p className="text-warm-light text-sm font-medium tracking-widest uppercase mb-4">

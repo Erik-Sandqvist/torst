@@ -17,7 +17,7 @@ function BeerCard({ beer, index }: { beer: Beer; index: number }) {
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.06 }}
-      className="relative aspect-square rounded-full border border-warm/20 bg-gradient-to-br from-warm/[0.08] to-warm-dark/20 hover:border-warm/45 hover:from-warm/[0.13] transition-all duration-300 cursor-default flex flex-col items-center justify-center text-center p-6 group overflow-hidden"
+      className="relative aspect-square rounded-full border border-warm/20 bg-gradient-to-br from-forest/40 via-forest/25 to-warm/[0.08] hover:border-warm/45 hover:from-forest/55 transition-all duration-300 cursor-default flex flex-col items-center justify-center text-center p-6 group overflow-hidden"
     >
       {/* Inner decorative ring */}
       <div className="absolute inset-3 rounded-full border border-warm/10 group-hover:border-warm/20 transition-colors duration-300" />
@@ -53,7 +53,7 @@ export default function BeerSection({ beers, menuImage }: Props) {
   const prefersReducedMotion = useReducedMotion()
 
   return (
-    <section id="ol" className="py-24 bg-warm-dark/[0.06]">
+    <section id="ol" className="py-24 bg-forest/[0.35]">
       {menuImage && (
         <div className="relative w-full h-56 md:h-72 overflow-hidden mb-16">
           <Image src={menuImage} alt="Törst – öl och mat" fill className="object-cover object-center" sizes="100vw" />

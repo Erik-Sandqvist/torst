@@ -8,12 +8,12 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="border-t border-white/[0.07] bg-black/40">
+    <footer className="border-t border-forest-light/30 bg-forest/70">
       <div className="max-w-6xl mx-auto px-6 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div>
-            <span className="font-serif text-2xl font-semibold text-white">Törst</span>
-            <p className="mt-3 text-white/45 text-sm leading-relaxed max-w-xs">
+            <span className="font-serif text-2xl font-semibold text-warm-light">Törst</span>
+            <p className="mt-3 text-white/60 text-sm leading-relaxed max-w-xs">
               Din lokala ölpub i hjärtat av Jönköping. Välkommen in.
             </p>
           </div>
@@ -25,8 +25,8 @@ export default function Footer() {
             <div className="space-y-2">
               {HOURS.map(({ days, hours }) => (
                 <div key={days} className="flex justify-between text-sm">
-                  <span className="text-white/55">{days}</span>
-                  <span className="text-white/75">{hours}</span>
+                  <span className="text-white/65">{days}</span>
+                  <span className="text-white/85">{hours}</span>
                 </div>
               ))}
               <div className="flex justify-between text-sm">
