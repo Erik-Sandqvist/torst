@@ -41,6 +41,7 @@ export default function Hero({ bgImage }: Props) {
               className="drop-shadow-[0_0_40px_rgba(217,119,6,0.5)] rounded-full"
               onError={() => setLogoError(true)}
             />
+            // hello
           ) : (
             <div className="inline-flex items-center justify-center w-28 h-28 rounded-full border-2 border-warm/50 bg-warm/10 backdrop-blur-sm">
               <span className="font-serif text-5xl font-bold text-warm-light">T</span>
