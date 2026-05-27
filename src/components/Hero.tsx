@@ -42,6 +42,7 @@ export default function Hero({ bgImage }: Props) {
               onError={() => setLogoError(true)}
             />
             // hello
+            // hello
           ) : (
             <div className="inline-flex items-center justify-center w-28 h-28 rounded-full border-2 border-warm/50 bg-warm/10 backdrop-blur-sm">
               <span className="font-serif text-5xl font-bold text-warm-light">T</span>
